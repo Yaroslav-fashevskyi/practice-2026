@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  --bg: #070b1a;
+  --bg-2: #0e1430;
+  --ink: #f5f7ff;
+  --muted: #97a2c6;
+  --accent: #f97316;
+  --accent-2: #22d3ee;
+  --accent-3: #fbbf24;
+  --surface: rgba(12, 18, 40, 0.7);
+  --surface-strong: rgba(20, 28, 55, 0.85);
+  --border: rgba(148, 163, 184, 0.2);
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino", serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.24), transparent 55%),
+    radial-gradient(1000px 500px at 90% 10%, rgba(249, 115, 22, 0.22), transparent 55%),
+    radial-gradient(900px 400px at 30% 70%, rgba(251, 191, 36, 0.12), transparent 60%),
+    linear-gradient(180deg, #060914 0%, #0a0f26 50%, #0e1430 100%);
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+}
+
+.page-bg {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.glow-orb--top {
+  top: -260px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 40% 30%, rgba(34, 211, 238, 1), transparent 60%);
+}
+
+.glow-orb--left {
+  top: 240px;
+  left: -260px;
+  background: radial-gradient(circle at 40% 40%, rgba(249, 115, 22, 1), transparent 60%);
+}
+
+.glow-orb--right {
+  top: 320px;
+  right: -260px;
+  background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 1), transparent 60%);
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.glass-strong {
+  background: var(--surface-strong);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+
+.title-display {
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.nav-pill {
+  border: 1px solid transparent;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.nav-pill:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.12);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .glow-orb {
+    width: 320px;
+    height: 320px;
+    filter: blur(80px);
+  }
+
+  .glow-orb--left,
+  .glow-orb--right {
+    display: none;
+  }
+}
